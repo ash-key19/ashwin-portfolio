@@ -1,26 +1,228 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ── Tailwind theme extensions ──────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Albert Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fragment Mono", ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Root variables ─────────────────────────────────────────── */
+:root {
+  --reveal-x: -999px;
+  --reveal-y: -999px;
+  --reveal-radius: 0px;
+}
+
+/* ── Base resets ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: #e8ecf0;
+  color: #1a1a2e;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Reveal mask ────────────────────────────────────────────── */
+.reveal-layer {
+  -webkit-mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 40%,
+    rgba(0, 0, 0, 0.5) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.85) 40%,
+    rgba(0, 0, 0, 0.5) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ── Technical grid overlay ─────────────────────────────────── */
+.tech-grid {
+  background-image:
+    linear-gradient(rgba(120, 140, 165, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 140, 165, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.tech-circle {
+  border: 1px solid rgba(120, 140, 165, 0.12);
+  border-radius: 50%;
+  width: min(52vw, 680px);
+  height: min(52vw, 680px);
+}
+
+/* ── Entrance animations ────────────────────────────────────── */
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-base-portrait {
+  animation: fadeScaleIn 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.anim-nav {
+  animation: fadeDown 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+}
+
+.anim-headline-1 {
+  animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s both;
+}
+
+.anim-headline-2 {
+  animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.5s both;
+}
+
+.anim-intro {
+  animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.7s both;
+}
+
+.anim-manifesto {
+  animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.85s both;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .anim-base-portrait,
+  .anim-nav,
+  .anim-headline-1,
+  .anim-headline-2,
+  .anim-intro,
+  .anim-manifesto {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Focus styles ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(30, 60, 120, 0.6);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── CTA button ─────────────────────────────────────────────── */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.7rem 1.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #1a1a2e;
+  background: #fff;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.cta-btn:hover {
+  background: #f0f2f5;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.cta-btn:active {
+  transform: translateY(0);
+}
+
+.cta-btn-nav {
+  font-size: 0.8rem;
+  padding: 0.55rem 1.5rem;
+  background: #fff;
+  color: #1a1a2e;
+}
+
+.cta-btn-nav:hover {
+  background: #f0f2f5;
+}
+
+/* ── Nav link styles ────────────────────────────────────────── */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  color: rgba(30, 30, 50, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: rgba(30, 30, 50, 0.5);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover {
+  color: rgba(30, 30, 50, 0.95);
+}
+
+.nav-link:hover::after {
+  width: 100%;
 }
