@@ -3,6 +3,12 @@ import { Reveal } from "./reveal";
 export function AboutSection() {
   return (
     <section id="about" className="section" aria-labelledby="about-heading">
+      <div
+        className="section-bg"
+        aria-hidden="true"
+        style={{ backgroundImage: "url(/images/About_bg_desktop.png)" }}
+      />
+      <span className="section-index" aria-hidden="true">01</span>
       <div className="section-inner">
         <div className="grid gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
           <div>

@@ -34,6 +34,12 @@ const INTERESTS = [
 export function SkillsSection() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-heading">
+      <div
+        className="section-bg"
+        aria-hidden="true"
+        style={{ backgroundImage: "url(/images/Skills_bg_desktop.png)" }}
+      />
+      <span className="section-index" aria-hidden="true">02</span>
       <div className="section-inner">
         <Reveal>
           <p className="section-eyebrow">Skills</p>

@@ -216,17 +216,81 @@ body {
 /* ── Section container rhythm ──────────────────────────────── */
 .section {
   position: relative;
+  overflow: hidden;
   background: #e8ecf0;
-  padding-top: clamp(5rem, 9vw, 7.5rem);
-  padding-bottom: clamp(5rem, 9vw, 7.5rem);
+  padding-top: clamp(6rem, 10vw, 8.5rem);
+  padding-bottom: clamp(6rem, 10vw, 8.5rem);
   padding-left: max(5.6vw, 2rem);
   padding-right: max(5.6vw, 2rem);
   border-top: 1px solid rgba(120, 140, 165, 0.16);
 }
 
+/* faint technical grid, ties every section back to the hero's own texture */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(rgba(120, 140, 165, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 140, 165, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* echo of the hero's large circle, offset off-canvas */
+.section::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -12vw;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: min(46vw, 620px);
+  height: min(46vw, 620px);
+  border: 1px solid rgba(120, 140, 165, 0.14);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* optional per-section background photo, sits under the grid/circle,
+   behind the text, with a pale tint so copy stays legible */
+.section-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.section-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(232, 236, 240, 0.6);
+}
+
 .section-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1180px;
   margin: 0 auto;
+}
+
+.section-index {
+  z-index: 2;
+  position: absolute;
+  top: -0.5rem;
+  right: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: rgba(30, 30, 50, 0.06);
+  pointer-events: none;
+  user-select: none;
 }
 
 .section-eyebrow {
@@ -241,12 +305,12 @@ body {
 .section-heading {
   font-family: var(--font-sans);
   font-weight: 300;
-  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   color: rgba(22, 22, 40, 0.88);
   margin: 0;
-  max-width: 18ch;
+  max-width: 16ch;
 }
 
 .section-body {
@@ -266,13 +330,37 @@ body {
 }
 
 .fact-row {
+  position: relative;
   display: flex;
   gap: 1.5rem;
-  padding: 0.85rem 0;
+  padding: 0.85rem 0 0.85rem 0.9rem;
+  margin-left: -0.9rem;
   border-bottom: 1px solid rgba(120, 140, 165, 0.18);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.05em;
+  transition: padding-left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fact-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(30, 60, 120, 0.55);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fact-row:hover {
+  padding-left: 1.3rem;
+}
+
+.fact-row:hover::before {
+  transform: scaleY(1);
 }
 
 .fact-key {
@@ -305,13 +393,39 @@ body {
 }
 
 .skill-item {
-  padding: 0.7rem 0;
+  position: relative;
+  padding: 0.7rem 0 0.7rem 0.9rem;
+  margin-left: -0.9rem;
   border-bottom: 1px solid rgba(120, 140, 165, 0.18);
   font-family: var(--font-sans);
   font-weight: 400;
   font-size: 0.98rem;
   color: rgba(22, 22, 40, 0.8);
   letter-spacing: -0.01em;
+  transition: padding-left 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    color 0.3s ease;
+}
+
+.skill-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(30, 60, 120, 0.55);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.skill-item:hover {
+  padding-left: 1.3rem;
+  color: rgba(22, 22, 40, 1);
+}
+
+.skill-item:hover::before {
+  transform: scaleY(1);
 }
 
 /* ── Scroll reveal ─────────────────────────────────────────── */
