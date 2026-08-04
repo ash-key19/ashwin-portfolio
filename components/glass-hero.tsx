@@ -61,7 +61,7 @@ export function GlassHero() {
 
   /* ── Animation loop ────────────────────────────────────────── */
   const loop = useCallback(() => {
-    const el = revealRef.current;
+    const el = heroRef.current;
     if (!el) {
       frameId.current = requestAnimationFrame(loop);
       return;

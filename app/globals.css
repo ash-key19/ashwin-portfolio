@@ -129,20 +129,6 @@ body {
   animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.85s both;
 }
 
-/* ── Reduced motion ─────────────────────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  .anim-base-portrait,
-  .anim-nav,
-  .anim-headline-1,
-  .anim-headline-2,
-  .anim-intro,
-  .anim-manifesto {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 /* ── Focus styles ───────────────────────────────────────────── */
 :focus-visible {
   outline: 2px solid rgba(30, 60, 120, 0.6);
@@ -225,4 +211,132 @@ body {
 
 .nav-link:hover::after {
   width: 100%;
+}
+
+/* ── Section container rhythm ──────────────────────────────── */
+.section {
+  position: relative;
+  background: #e8ecf0;
+  padding-top: clamp(5rem, 9vw, 7.5rem);
+  padding-bottom: clamp(5rem, 9vw, 7.5rem);
+  padding-left: max(5.6vw, 2rem);
+  padding-right: max(5.6vw, 2rem);
+  border-top: 1px solid rgba(120, 140, 165, 0.16);
+}
+
+.section-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(30, 30, 50, 0.4);
+  margin: 0 0 1.1rem;
+}
+
+.section-heading {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: rgba(22, 22, 40, 0.88);
+  margin: 0;
+  max-width: 18ch;
+}
+
+.section-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(0.92rem, 1vw, 1.02rem);
+  line-height: 1.7;
+  color: rgba(30, 30, 50, 0.62);
+  max-width: 52ch;
+}
+
+/* ── Meta / fact list (mono key–value rows) ───────────────── */
+.fact-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(120, 140, 165, 0.18);
+}
+
+.fact-row {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(120, 140, 165, 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+}
+
+.fact-key {
+  flex: 0 0 auto;
+  min-width: 8.5rem;
+  color: rgba(30, 30, 50, 0.38);
+  text-transform: uppercase;
+}
+
+.fact-value {
+  color: rgba(30, 30, 50, 0.72);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* ── Skills columns ────────────────────────────────────────── */
+.skill-col-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(30, 30, 50, 0.4);
+  margin: 0 0 1rem;
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(120, 140, 165, 0.18);
+}
+
+.skill-item {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(120, 140, 165, 0.18);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.98rem;
+  color: rgba(22, 22, 40, 0.8);
+  letter-spacing: -0.01em;
+}
+
+/* ── Scroll reveal ─────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-base-portrait,
+  .anim-nav,
+  .anim-headline-1,
+  .anim-headline-2,
+  .anim-intro,
+  .anim-manifesto,
+  .reveal {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
