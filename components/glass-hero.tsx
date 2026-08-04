@@ -159,12 +159,12 @@ export function GlassHero() {
   return (
     <main
       ref={heroRef}
-      className="relative w-screen h-screen overflow-hidden"
+      className="hero-main relative w-screen h-screen overflow-hidden"
       style={{ cursor: "none" }}
     >
       {/* ── Layer 1: Base portrait ───────────────────────────── */}
       <div
-        className="anim-base-portrait absolute inset-0"
+        className="hero-bg-layer anim-base-portrait absolute inset-0"
         aria-hidden="true"
         style={{
           backgroundImage: "url(/images/Base_image_desktop.png)",
@@ -177,7 +177,7 @@ export function GlassHero() {
       {/* ── Layer 2: Reveal portrait ─────────────────────────── */}
       <div
         ref={revealRef}
-        className="reveal-layer absolute inset-0"
+        className="hero-bg-layer reveal-layer absolute inset-0"
         aria-hidden="true"
         style={{
           backgroundImage: "url(/images/Reveal_image_desktop.png)",
@@ -189,7 +189,7 @@ export function GlassHero() {
 
       {/* ── Layer 3: Technical grid + large circle ───────────── */}
       <div
-        className="tech-grid absolute inset-0 pointer-events-none"
+        className="hero-bg-layer tech-grid absolute inset-0 pointer-events-none"
         aria-hidden="true"
       >
         <div className="absolute inset-0 flex items-center justify-center">
@@ -198,10 +198,10 @@ export function GlassHero() {
       </div>
 
       {/* ── Layer 4: Headline and copy ───────────────────────── */}
-      <section className="absolute inset-0 pointer-events-none">
+      <section className="hero-copy-layer absolute inset-0 pointer-events-none">
         {/* Heading */}
         <div
-          className="absolute pointer-events-auto"
+          className="hero-heading absolute pointer-events-auto"
           style={{
             top: "34%",
             left: "max(5.6vw, 2rem)",
@@ -226,7 +226,7 @@ export function GlassHero() {
 
         {/* Intro copy + CTA */}
         <div
-          className="anim-intro absolute pointer-events-auto"
+          className="hero-intro anim-intro absolute pointer-events-auto"
           style={{
             bottom: "max(6vh, 3rem)",
             left: "max(5.6vw, 2rem)",

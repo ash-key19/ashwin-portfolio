@@ -441,6 +441,59 @@ body {
   transform: translateY(0);
 }
 
+/* ── Mobile hero fix ────────────────────────────────────────
+   Desktop/tablet (>=768px) are untouched — this only rewrites
+   layout below the md breakpoint, where the absolute % based
+   coordinates and huge clamp() text were overlapping. */
+@media (max-width: 767px) {
+  .hero-main {
+    height: auto !important;
+    min-height: 100svh;
+    overflow: visible !important;
+  }
+
+  .hero-bg-layer {
+    height: 100svh;
+  }
+
+  .hero-copy-layer {
+    position: relative !important;
+    inset: auto !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding: 6.5rem 1.5rem 3rem;
+    gap: 1.75rem;
+  }
+
+  .hero-heading {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    max-width: 100% !important;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(2.4rem, 11vw, 3.2rem) !important;
+    line-height: 1.05 !important;
+    letter-spacing: -0.03em !important;
+  }
+
+  .hero-intro {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    max-width: 100% !important;
+  }
+
+  .hero-intro p {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    margin-bottom: 1.25rem !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-base-portrait,
   .anim-nav,
